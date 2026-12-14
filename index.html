@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+  </script>
+  <title>TOEFL Grammar, 16 Tenses & Strategy Masterbook — Panduan Interaktif Komprehensif</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Workspace Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button type="button" class="btn mobile-menu-btn" id="open-mobile-nav" aria-label="Buka daftar bab alur belajar">
+          ☰ Daftar Bab
+        </button>
+        <div class="brand-mark" aria-hidden="true">TF</div>
+        <div class="brand-titles">
+          <p class="brand-name">TOEFL Grammar, 16 Tenses & Strategy Masterbook</p>
+          <p class="brand-sub">Edisi Komprehensif Berbasis Alur Belajar (Fase I – Fase VI)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <search class="global-search">
+          <form id="global-search-form" role="search">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5"></circle>
+              <line x1="12.5" y1="12.5" x2="17" y2="17"></line>
+            </svg>
+            <input type="search" id="global-search-input" placeholder="Cari topik: subjunctive, had V3, despite, inversi..." aria-label="Cari aturan grammar atau tenses di seluruh bab">
+          </form>
+        </search>
+
+        <button type="button" class="btn" id="print-book-btn">
+          Cetak / PDF Buku Utuh
+        </button>
+        <button type="button" class="btn" id="open-settings-btn" aria-label="Pengaturan tampilan dan progres">
+          Tampilan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Study Workspace Mode Strip -->
+  <nav class="mode-bar" aria-label="Mode ruang belajar">
+    <div class="mode-tablist">
+      <button type="button" class="mode-tab" data-mode="book" aria-selected="true">
+        Buku Materi (16 Bab Berurutan)
+      </button>
+      <button type="button" class="mode-tab" data-mode="tenses" aria-selected="false">
+        Laboratorium 16 Tenses
+      </button>
+      <button type="button" class="mode-tab" data-mode="roadmap" aria-selected="false">
+        Peta Alur Belajar
+      </button>
+      <button type="button" class="mode-tab" data-mode="flashcards" aria-selected="false">
+        Flashcards Hafalan
+      </button>
+      <button type="button" class="mode-tab" data-mode="exam" aria-selected="false">
+        Simulasi Tes TOEFL (25 Soal)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Study Shell -->
+  <div class="app-shell">
+    <aside class="curriculum-rail" id="desktop-rail" aria-label="Urutan bab berdasarkan alur belajar"></aside>
+    <main class="content-stage" id="main-stage"></main>
+  </div>
+
+  <!-- Dedicated Full-Book Print / PDF Container (Populated Automatically When Printing) -->
+  <div id="print-book-container"></div>
+
+  <!-- Mobile Navigation Drawer (<dialog>) -->
+  <dialog class="mobile-drawer" id="mobile-nav-drawer" closedby="any" aria-label="Daftar Bab Alur Belajar">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border-subtle);">
+      <strong>Alur Belajar (Bab 0–15)</strong>
+      <button type="button" class="btn" id="close-mobile-nav">Tutup</button>
+    </div>
+    <div id="mobile-rail-content"></div>
+  </dialog>
+
+  <!-- Display Settings & Theme Override Dialog (<dialog>) -->
+  <dialog class="modal-dialog" id="settings-dialog" closedby="any" aria-labelledby="settings-heading">
+    <div class="dialog-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 id="settings-heading" style="margin:0;font-size:1.15rem;">Pengaturan Baca & Progres Belajar</h2>
+        <form method="dialog"><button class="btn" value="close">Tutup</button></form>
+      </div>
+
+      <fieldset style="border:1px solid var(--border-strong);border-radius:6px;padding:0.85rem 1rem;margin:0 0 1rem;">
+        <legend style="font-weight:700;font-size:0.88rem;padding:0 0.35rem;">Tema Warna Halaman</legend>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="radio" name="theme-choice" value="light dark" checked>
+            Ikuti pengaturan sistem operasi (Otomatis)
+          </label>
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="radio" name="theme-choice" value="light">
+            Mode Kertas Terang (Light)
+          </label>
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="radio" name="theme-choice" value="dark">
+            Mode Malam Gelap (Dark)
+          </label>
+        </div>
+      </fieldset>
+
+      <div style="border:1px solid var(--border-subtle);border-radius:6px;padding:0.85rem 1rem;background:var(--bg-subtle);">
+        <strong style="display:block;font-size:0.88rem;margin-bottom:0.35rem;">Reset Tanda Selesai & Latihan</strong>
+        <p style="font-size:0.83rem;color:var(--ink-secondary);margin:0 0 0.65rem;">
+          Menghapus centang progres bab dan jawaban latihan per bab (catatan pribadi Anda tidak dihapus).
+        </p>
+        <button type="button" class="btn" id="reset-all-progress" style="color:var(--err);border-color:var(--err-border);">
+          Reset Progres Bab
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Sequential Curriculum & Engine Scripts -->
+  <script src="data/curriculum-meta.js"></script>
+  <script src="data/part1-foundation.js"></script>
+  <script src="data/part2-tenses.js"></script>
+  <script src="data/part3-verbs.js"></script>
+  <script src="data/part4-clauses.js"></script>
+  <script src="data/part5-mastery-exam.js"></script>
+  <script src="widgets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
